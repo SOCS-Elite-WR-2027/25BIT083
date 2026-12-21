@@ -1,0 +1,97 @@
+name: Build Needora Android & Web
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Analyze, Test & Build APK/AAB
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Ensure Android & Web platform files exist
+        working-directory: Source-Code
+        run: |
+          if [ ! -d "android" ] || [ ! -d "web" ]; then
+            flutter create . --project-name needora --org com.example --platforms=android,web
+          fi
+
+      - name: Install dependencies
+        working-directory: Source-Code
+        run: flutter pub get
+
+      - name: Run Flutter analyze
+        working-directory: Source-Code
+        run: flutter analyze
+
+      - name: Run Flutter tests
+        working-directory: Source-Code
+        run: flutter test
+
+      - name: Build Web (Chrome support check)
+        working-directory: Source-Code
+        run: flutter build web --release
+
+      - name: Build Release APK
+        working-directory: Source-Code
+        run: flutter build apk --release
+
+      - name: Build Release AAB
+        working-directory: Source-Code
+        run: flutter build appbundle --release
+
+      - name: Stage release binaries
+        run: |
+          mkdir -p apk
+          cp Source-Code/build/app/outputs/flutter-apk/app-release.apk apk/needora-1.0.0.apk
+          cp Source-Code/build/app/outputs/bundle/release/app-release.aab apk/needora-1.0.0.aab
+          ls -lh apk/
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: needora-release-apk
+          path: apk/needora-1.0.0.apk
+          if-no-files-found: error
+
+      - name: Upload AAB artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: needora-release-aab
+          path: apk/needora-1.0.0.aab
+          if-no-files-found: error
+
+      - name: Create GitHub Release with APK and AAB
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: Needora v1.0.0
+          body: |
+            Automated release build for **Needora** (`com.example.needora`).
+            - Verified with `flutter analyze`, `flutter test`, and `flutter build web --release`.
+            - Includes signed debug-key/release-mode APK (`needora-1.0.0.apk`) and Android App Bundle (`needora-1.0.0.aab`).
+          make_latest: true
+          files: |
+            apk/needora-1.0.0.apk
+            apk/needora-1.0.0.aab
