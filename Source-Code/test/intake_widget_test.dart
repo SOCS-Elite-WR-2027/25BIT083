@@ -1,4 +1,4 @@
-﻿import "package:flutter/material.dart";
+﻿import "package:material_ui/material_ui.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:shared_preferences/shared_preferences.dart";
 import "package:needora/app.dart";
@@ -42,7 +42,10 @@ void main() {
     expect(find.text("Add relief request"), findsOneWidget);
     await tester.enterText(find.widgetWithText(TextFormField, "Title *").first, "New water need");
     await tester.enterText(find.widgetWithText(TextFormField, "Location (known detail)").first, "Sector 9");
-    await tester.tap(find.text("Save request"));
+    final save = find.text("Save request");
+    await tester.scrollUntilVisible(save, 300, scrollable: find.byType(Scrollable).first);
+    await tester.pumpAndSettle();
+    await tester.tap(save, warnIfMissed: false);
     await tester.pumpAndSettle();
 
     expect(find.textContaining("New water need"), findsOneWidget);

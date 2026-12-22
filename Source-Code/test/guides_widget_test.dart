@@ -1,4 +1,4 @@
-﻿import "package:flutter/material.dart";
+﻿import "package:material_ui/material_ui.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:shared_preferences/shared_preferences.dart";
 import "package:needora/app.dart";
@@ -43,10 +43,12 @@ void main() {
 
     // expand first playbook/guide tile and toggle a checkbox
     final tile = find.text("Flood prevention before rains");
+    await tester.ensureVisible(tile);
     await tester.tap(tile);
     await tester.pumpAndSettle();
 
     final checkbox = find.byType(CheckboxListTile).first;
+    await tester.ensureVisible(checkbox);
     await tester.tap(checkbox);
     await tester.pumpAndSettle();
 

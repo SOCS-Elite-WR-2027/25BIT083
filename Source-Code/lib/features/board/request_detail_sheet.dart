@@ -1,4 +1,4 @@
-﻿import "package:flutter/material.dart";
+import "package:material_ui/material_ui.dart";
 import "../../app_scope.dart";
 import "../../models/relief_request.dart";
 import "../../models/priority_tier.dart";
@@ -110,13 +110,13 @@ class _RequestDetailSheetState extends State<RequestDetailSheet> {
               Text("${_req.category} • ${_req.locationLabel.isEmpty ? "Location unknown" : _req.locationLabel}",
                   style: Theme.of(context).textTheme.bodyMedium),
               const SizedBox(height: AppSpacing.md),
-              _Section(title: "Request context"),
+              const _Section(title: "Request context"),
               _InfoRow(label: "Severity", value: "${_req.severity}/5"),
               _InfoRow(label: "Urgency score (live)", value: "${preview.urgencyScore}"),
               _InfoRow(label: "Tier (live)", value: preview.tier.label),
               _InfoRow(label: "Recommended action", value: preview.recommendedAction),
               const SizedBox(height: AppSpacing.md),
-              _Section(title: "Verified facts"),
+              const _Section(title: "Verified facts"),
               if (_verified.isEmpty)
                 Text("No verified facts yet.", style: Theme.of(context).textTheme.bodySmall)
               else
@@ -125,7 +125,7 @@ class _RequestDetailSheetState extends State<RequestDetailSheet> {
                     Chip(label: Text(v), avatar: const Icon(Icons.verified_rounded, size: 16)),
                 ]),
               const SizedBox(height: AppSpacing.md),
-              _Section(title: "Missing information checklist"),
+              const _Section(title: "Missing information checklist"),
               if (_missing.isEmpty)
                 Text("No missing information. Ready for safer action.", style: Theme.of(context).textTheme.bodySmall)
               else
@@ -149,7 +149,7 @@ class _RequestDetailSheetState extends State<RequestDetailSheet> {
                 maxLines: 2,
               ),
               const SizedBox(height: AppSpacing.md),
-              _Section(title: "Hazard / safety cautions"),
+              const _Section(title: "Hazard / safety cautions"),
               if (preview.cautionFlags.isEmpty)
                 Text("No active caution flags.", style: Theme.of(context).textTheme.bodySmall)
               else
@@ -162,9 +162,9 @@ class _RequestDetailSheetState extends State<RequestDetailSheet> {
                       ]),
                     )),
               const SizedBox(height: AppSpacing.md),
-              _Section(title: "Adjust status & priority"),
+              const _Section(title: "Adjust status & priority"),
               DropdownButtonFormField<RequestStatus>(
-                value: _status,
+                initialValue: _status,
                 decoration: const InputDecoration(labelText: "Status"),
                 items: const [
                   DropdownMenuItem(value: RequestStatus.newReport, child: Text("Pending review")),
@@ -176,7 +176,7 @@ class _RequestDetailSheetState extends State<RequestDetailSheet> {
               ),
               const SizedBox(height: AppSpacing.sm),
               DropdownButtonFormField<PriorityTier>(
-                value: _tier,
+                initialValue: _tier,
                 decoration: const InputDecoration(labelText: "Priority tier (manual override)"),
                 items: PriorityTier.values.map((t) => DropdownMenuItem(value: t, child: Text(t.label))).toList(),
                 onChanged: (v) => setState(() => _tier = v ?? _tier),

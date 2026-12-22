@@ -1,5 +1,5 @@
-﻿import "package:flutter/foundation.dart";
-import "package:flutter/material.dart";
+import "package:flutter/foundation.dart";
+import "package:material_ui/material_ui.dart";
 import "../../app_scope.dart";
 import "../../models/triage.dart";
 import "../../theme/app_theme.dart";
@@ -186,7 +186,7 @@ class _ActivityScreenState extends State<ActivityScreen> {
                   Text("Choose a scenario", style: Theme.of(context).textTheme.titleMedium),
                   const SizedBox(height: AppSpacing.xs),
                   DropdownButtonFormField<String>(
-                    value: _scenarioId,
+                    initialValue: _scenarioId,
                     decoration: const InputDecoration(labelText: "Scenario / difficulty focus"),
                     items: [
                       for (final s in scenarios)
@@ -308,7 +308,7 @@ class _ScenarioFlow extends StatelessWidget {
                     const SizedBox(height: AppSpacing.xs),
                     Text(s.situation, style: Theme.of(context).textTheme.bodyMedium),
                     const SizedBox(height: AppSpacing.sm),
-                    Wrap(spacing: AppSpacing.xs, runSpacing: AppSpacing.xs, children: const [
+                    const Wrap(spacing: AppSpacing.xs, runSpacing: AppSpacing.xs, children: [
                       _Pill(label: "Info may be missing"),
                       _Pill(label: "Verify before dispatch"),
                     ]),

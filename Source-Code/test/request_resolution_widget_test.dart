@@ -1,4 +1,4 @@
-﻿import "package:flutter/material.dart";
+﻿import "package:material_ui/material_ui.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:shared_preferences/shared_preferences.dart";
 import "package:needora/app.dart";
@@ -37,15 +37,24 @@ void main() {
   testWidgets("request detail resolves info gap and persists", (tester) async {
     final repo = await _pumpApp(tester);
 
-    await tester.tap(find.textContaining("Insulin needed").first);
+    final card = find.textContaining("Insulin needed").first;
+    await tester.scrollUntilVisible(card, 200, scrollable: find.byType(Scrollable).first);
+    await tester.pumpAndSettle();
+    await tester.tap(card);
     await tester.pumpAndSettle();
 
-    expect(find.text("Missing information checklist"), findsOneWidget);
+    final checklist = find.text("Missing information checklist");
+    await tester.scrollUntilVisible(checklist, 200, scrollable: find.byType(Scrollable).last);
+    expect(checklist, findsOneWidget);
     // mark first missing field as verified
-    await tester.tap(find.byType(CheckboxListTile).first);
+    final checkbox = find.byType(CheckboxListTile).first;
+    await tester.scrollUntilVisible(checkbox, 200, scrollable: find.byType(Scrollable).last);
+    await tester.tap(checkbox);
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text("Save changes"));
+    final save = find.text("Save changes");
+    await tester.scrollUntilVisible(save, 300, scrollable: find.byType(Scrollable).last);
+    await tester.tap(save);
     await tester.pumpAndSettle();
 
     final list = await repo.list();

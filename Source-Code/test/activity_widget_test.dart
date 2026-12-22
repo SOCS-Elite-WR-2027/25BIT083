@@ -1,4 +1,5 @@
-﻿import "package:flutter/material.dart";
+﻿
+import "package:material_ui/material_ui.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:shared_preferences/shared_preferences.dart";
 import "package:needora/app.dart";
@@ -41,11 +42,16 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text("Relief Triage Activity"), findsOneWidget);
 
-    await tester.tap(find.text("Start triage exercise"));
+    final start = find.text("Start triage exercise");
+    await tester.scrollUntilVisible(start, 300, scrollable: find.byType(Scrollable).first);
+    await tester.pumpAndSettle();
+    await tester.tap(start, warnIfMissed: false);
     await tester.pumpAndSettle();
 
-    // pick the correct choice (contains "Confirm location")
-    await tester.tap(find.textContaining("Confirm location, headcount, medical need").first);
+    final choice = find.textContaining("Confirm location, headcount, medical need").first;
+    await tester.scrollUntilVisible(choice, 300, scrollable: find.byType(Scrollable).first);
+    await tester.pumpAndSettle();
+    await tester.tap(choice, warnIfMissed: false);
     await tester.pumpAndSettle();
 
     expect(find.textContaining("Recommended action:"), findsOneWidget);

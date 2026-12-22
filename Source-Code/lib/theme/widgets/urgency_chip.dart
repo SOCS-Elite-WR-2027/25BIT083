@@ -1,4 +1,4 @@
-﻿import "package:flutter/material.dart";
+﻿import "package:material_ui/material_ui.dart";
 import "../urgency_tokens.dart";
 
 /// Filter/select chip styled by semantic urgency token.

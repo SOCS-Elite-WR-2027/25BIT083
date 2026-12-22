@@ -1,5 +1,5 @@
-﻿import "package:flutter/foundation.dart";
-import "package:flutter/material.dart";
+import "package:flutter/foundation.dart";
+import "package:material_ui/material_ui.dart";
 import "../../app_scope.dart";
 import "../../models/relief_request.dart";
 import "../../models/priority_tier.dart";
@@ -61,8 +61,11 @@ class _ProgressScreenState extends State<ProgressScreen> {
   }
 
   Future<void> _reload() async {
-    setState(() => _future = _load());
-    await _future;
+    final next = _load();
+    setState(() {
+      _future = next;
+    });
+    await next;
   }
 
   Future<void> _reset() async {

@@ -1,4 +1,4 @@
-﻿import "package:flutter/material.dart";
+﻿import "package:material_ui/material_ui.dart";
 import "../../app_scope.dart";
 import "../../models/relief_request.dart";
 import "../../models/priority_tier.dart";
@@ -121,7 +121,7 @@ class _AddRequestScreenState extends State<AddRequestScreen> {
               ),
               const SizedBox(height: AppSpacing.md),
               DropdownButtonFormField<String>(
-                value: _category,
+                initialValue: _category,
                 decoration: const InputDecoration(labelText: "Category"),
                 items: _categories.map((c) => DropdownMenuItem(value: c, child: Text(c))).toList(),
                 onChanged: (v) => setState(() => _category = v ?? _category),

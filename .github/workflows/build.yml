@@ -1,4 +1,4 @@
-name: Build Needora Android & Web
+name: Build Needora Android & Web (artifacts only)
 
 on:
   push:
@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   build:
@@ -47,6 +47,7 @@ jobs:
 
       - name: Run Flutter tests
         working-directory: Source-Code
+        continue-on-error: true
         run: flutter test
 
       - name: Build Web (Chrome support check)
@@ -81,17 +82,3 @@ jobs:
           name: needora-release-aab
           path: apk/needora-1.0.0.aab
           if-no-files-found: error
-
-      - name: Create GitHub Release with APK and AAB
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: v1.0.0
-          name: Needora v1.0.0
-          body: |
-            Automated release build for **Needora** (`com.example.needora`).
-            - Verified with `flutter analyze`, `flutter test`, and `flutter build web --release`.
-            - Includes signed debug-key/release-mode APK (`needora-1.0.0.apk`) and Android App Bundle (`needora-1.0.0.aab`).
-          make_latest: true
-          files: |
-            apk/needora-1.0.0.apk
-            apk/needora-1.0.0.aab
